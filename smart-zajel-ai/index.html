@@ -1,0 +1,448 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Zajel · Data Structures</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:#142638;font:15px system-ui,sans-serif}header{background:#10283f;color:white;padding:20px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}header strong{font-size:23px}small{color:#718398}header small{color:#aec4d1}main{max-width:1250px;margin:30px auto;padding:0 20px}h1{font-size:32px;margin:5px 0}h2{font-size:18px;margin:0 0 14px}p{line-height:1.55}button,input,textarea,select{font:inherit}button{background:#087e79;color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:600}button.secondary{background:#e7f1f2;color:#155b60}button:disabled{opacity:.5;cursor:wait}input,select,textarea{border:1px solid #d5dfe7;border-radius:8px;padding:9px;background:white;color:#142638}textarea{width:100%;resize:vertical}label{display:block;font-size:12px;color:#52667a;margin:12px 0 5px}.grid{display:grid;grid-template-columns:1fr 340px;gap:20px;margin-top:24px}.card{background:white;border:1px solid #e2e9ef;border-radius:13px;padding:20px;box-shadow:0 4px 16px #1a3e5710}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.chat{min-height:260px;max-height:480px;overflow:auto;margin:16px 0}.msg{padding:13px 15px;border-radius:10px;margin-bottom:12px;white-space:pre-wrap;line-height:1.55;overflow-wrap:anywhere}.student{background:#e6f3f2;margin-left:12%}.assistant{background:#f1f5f9;margin-right:8%}.chip{display:inline-block;font-size:12px;color:#087e79;background:#e6f4f2;border-radius:6px;padding:4px 8px;margin:5px 5px 0 0;cursor:pointer}.trace{border-left:2px solid #11a49a;padding:8px 12px;margin-left:5px;color:#405568;font-size:13px}.pill{background:#e6f4f2;color:#087e79;font-size:12px;padding:5px 9px;border-radius:20px}.muted{color:#64778a}.stat{font-size:30px;font-weight:700;margin:8px 0}.hide{display:none}.warning{background:#fff3d9;color:#835b12;padding:10px;border-radius:8px;font-size:13px}.examples button{font-size:12px}.source{padding:12px 0;border-top:1px solid #e6edf2}.source p{font-size:13px;margin:6px 0}.source a{color:#086b65;font-weight:600}.source-excerpt{white-space:pre-wrap;overflow-wrap:anywhere}.chip{text-decoration:none}.tab{background:#31495e}.tab.active{background:#087e79}@media(max-width:800px){.grid{grid-template-columns:1fr}header{flex-wrap:wrap}}
+.ai-actions{margin-bottom:16px}.ai-actions small{max-width:100%;overflow-wrap:anywhere}
+.msg-text{margin:0 0 8px}.msg-text:last-child{margin-bottom:0}.msg h3{font-size:15px;margin:10px 0 6px}
+.msg code{font-family:Consolas,monospace;background:#e4edf3;border-radius:3px;padding:1px 4px}
+.msg pre{margin:8px 0 10px;padding:12px;background:#10283f;color:#edf5f8;border-radius:7px;overflow:auto;white-space:pre}
+.msg pre code{background:transparent;padding:0}
+.msg.error{background:#fff1e4;color:#823b21}
+
+.hide{display:none!important}
+body{background:#eef3f7}
+header{padding:16px clamp(16px,5vw,72px)}
+header .brand strong{font-size:21px}
+.profile{color:#dbe9ef;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{margin:28px auto}
+.workspace-intro{padding:20px 24px;background:white;border:1px solid #dce6ee;border-radius:14px}
+.workspace-intro h1{font-size:clamp(25px,4vw,36px)}
+.workspace-intro p{margin:8px 0 0}
+#student,#instructor{margin-top:20px}
+.auth-shell{display:grid;grid-template-columns:1fr minmax(0,1fr);max-width:880px;margin:clamp(24px,11vh,110px) auto 0;border:1px solid #dce6ee;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 20px 52px #122b4217}
+.auth-intro{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#10283f,#145654);color:white;padding:clamp(24px,5vw,56px)}
+.auth-intro small{color:#bee0d9}
+.auth-intro h1{font-size:clamp(25px,4vw,39px);letter-spacing:-.03em;margin:10px 0}
+.auth-intro p{color:#d5e6ed;margin:4px 0 0}
+.auth-pane{padding:clamp(20px,5vw,46px)}
+.auth-pane h2{font-size:24px;margin:0 0 14px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#eef4f5;border-radius:9px;padding:4px;margin-bottom:22px}
+.auth-tabs button{color:#345267;background:transparent}
+.auth-tabs button[aria-pressed=true]{color:#113e42;background:#fff;box-shadow:0 1px 5px #14263817}
+.auth-form label{font-size:13px;font-weight:600}
+.auth-form .field input{width:100%;min-height:42px}
+.auth-form .agreement{display:flex;align-items:flex-start;gap:9px;margin:17px 0;line-height:1.5}
+.agreement input{width:17px;height:17px;margin:2px 0;accent-color:#087e79;flex-shrink:0}
+.auth-submit{width:100%;margin:12px 0;min-height:44px}
+.text-button{padding:0;background:transparent;color:#086b65;text-decoration:underline;font-weight:600}
+.auth-feedback{min-height:1.4em;font-size:13px;color:#8a3827;margin:4px 0 0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b807c;outline-offset:3px}
+dialog{width:min(540px,calc(100vw - 32px));max-height:85dvh;overflow:auto;padding:28px;border:1px solid #dce6ee;border-radius:16px;color:#142638}
+dialog::backdrop{background:#10283f90}
+dialog h2{margin:0}dialog h3{font-size:15px;margin:18px 0 4px}dialog p{margin:0;color:#405568}
+dialog .terms-close{margin-top:22px}
+@media(max-width:640px){.auth-shell{grid-template-columns:1fr;margin-top:18px}.auth-intro{padding:22px}.auth-intro h1{margin:5px 0}.auth-pane{padding:20px 22px}.workspace-intro{padding:16px}.profile{max-width:120px}}
+</style><header><div class="brand"><strong>Smart Zajel</strong><br><small>Pedagogically Aligned AI Learning System</small></div><nav id="workspace-nav" class="row hide" aria-label="Workspace"><span id="mode" class="pill">Checking engine…</span><button class="tab active" id="st" onclick="view(false)">Student</button><button class="tab" id="it" onclick="view(true)">Instructor</button><span id="account-label" class="profile"></span><button class="tab" type="button" data-signout>Sign out</button></nav></header><main>
+<section id="auth-shell" class="auth-shell" aria-labelledby="auth-title" aria-busy="true">
+  <div class="auth-intro">
+    <small>10636210 · Data Structures</small>
+    <h1>Study with Smart Zajel</h1>
+    <p>Ask questions about your lecture slides and work through examples at your own pace.</p>
+  </div>
+  <div class="auth-pane">
+    <h2 id="auth-title">Sign in</h2>
+    <div id="auth-tabs" class="auth-tabs" role="group" aria-label="Account action">
+      <button id="select-signin" type="button" aria-pressed="true" disabled>Sign in</button>
+      <button id="select-signup" type="button" aria-pressed="false" disabled>Sign up</button>
+    </div>
+    <form id="auth-form" class="auth-form">
+      <div id="auth-name-group" class="field hide">
+        <label for="auth-name">Name</label><input id="auth-name" name="name" maxlength="80" autocomplete="name" disabled>
+      </div>
+      <div id="auth-credentials">
+        <div class="field"><label for="auth-email">Email</label><input id="auth-email" name="email" type="email" maxlength="254" autocomplete="username" required></div>
+        <div class="field"><label for="auth-password">Password</label><input id="auth-password" name="password" type="password" maxlength="128" autocomplete="current-password" required></div>
+      </div>
+      <label id="auth-agreement" class="agreement hide">
+        <input id="auth-consent" type="checkbox" disabled><span>I accept the Smart Zajel rules and terms.</span>
+      </label>
+      <button id="auth-submit" class="auth-submit" type="submit" disabled>Sign in</button>
+      <p id="auth-feedback" class="auth-feedback" role="status" aria-live="polite">Checking your session…</p>
+    </form>
+    <button class="text-button" type="button" data-terms>Read the rules and terms</button>
+    <button id="auth-switch" class="text-button hide" type="button" data-signout>Sign out</button>
+  </div>
+</section>
+<dialog id="terms-dialog" aria-labelledby="terms-title">
+  <h2 id="terms-title">Rules and terms</h2>
+  <small id="terms-version"></small>
+  <div id="terms-content"></div>
+  <form method="dialog"><button class="terms-close secondary">Close</button></form>
+</dialog>
+<div id="workspace" class="hide"><div class="workspace-intro"><small>10636210 / Data Structures / Dr. Ashraf Armoush</small><h1>Teach me, don't solve it.</h1><p class="muted">Ask about the slides, work through a C++ example, or follow up on an explanation.</p><button class="text-button" type="button" data-terms>Rules and terms</button></div><section id="student"><div class="row ai-actions"><button id="test-model" class="secondary" onclick="checkModel()">Test model connection</button><small id="model-status" role="status"></small></div><div class="grid"><div class="card"><div class="row"><h2 style="margin:0;flex:1">Learning assistant</h2><button class="secondary" onclick="newChat()">New chat</button></div><div class="row"><div><label for="activity">Activity</label><select id="activity"><option value="course">Course learning</option><option value="homework">Protected homework</option></select></div><div><label for="chapter">Lecture scope</label><select id="chapter"><option value="">Both chapters</option></select></div></div><p id="assignment" class="muted hide"></p><div class="examples row"><button class="secondary" onclick="example('What is Big-O notation?')">Big-O notation</button><button class="secondary" onclick="example('What is the head of a linked list?')">Linked-list head</button><button class="secondary" onclick="example('How do you traverse a circular linked list?')">Circular lists</button><button class="secondary" onclick="example('Give me the full code to count matching nodes', true)">Protected exercise</button></div><div id="chat" class="chat" aria-live="polite"><div class="msg assistant">Ask a question about either chapter. For a diagram, try “Explain PDF page 28 of Chapter 2.”</div></div><textarea id="question" rows="3" maxlength="4000" aria-label="Your question" placeholder="Ask a question or share your own attempt…"></textarea><div class="row" style="justify-content:space-between;margin-top:8px"><small id="status">Ready</small><button id="send" onclick="send()">Send</button></div></div><aside class="card"><h2>Engine decision trace</h2><div class="muted">Public metadata only · no private solutions</div><div class="row" style="margin-top:12px"><span class="pill" id="route">Waiting</span><span class="pill" id="monitor">Monitor</span></div><div class="stat" id="count">0</div><small>Unique disclosed hint actions (persistent)</small><div id="trace" style="margin-top:15px"></div><h2 style="margin-top:25px">Lecture PDFs</h2><div id="documents"></div><h2 id="citation-title" class="hide" style="margin-top:25px">Retrieved passages</h2><div id="sources"></div></aside></div></section><section id="instructor" class="hide"><div class="grid"><div class="card"><h2>Class understanding map</h2><p class="muted">Potential misconceptions based on explicit wrong attempts, not question counts. Groups below five students are suppressed.</p><label for="token">Local demo instructor token</label><input id="token" type="password" autocomplete="off"><div class="row" style="margin:12px 0"><button onclick="refresh()">Refresh dashboard</button><button class="secondary" onclick="seed()">Generate 5 synthetic student attempts</button></div><div id="analytics"></div><h2 style="margin-top:20px">Publish a clarification</h2><label for="topic">Topic</label><select id="topic"></select><label for="clarification">Approved course content</label><textarea id="clarification" maxlength="1500" rows="4">A null head represents an empty linked list. Check the base case before reading the current node.</textarea><button onclick="publish()" style="margin-top:10px">Publish to course knowledge</button><div id="clarifications"></div></div><aside class="card"><h2>Homework policy</h2><p>Server-enforced maximum hint level.</p><select id="limit"><option value="1">1 · Guiding question</option><option value="2">2 · Conceptual hint</option><option value="3" selected>3 · Targeted guidance</option></select><button onclick="savePolicy()" style="margin-top:10px">Apply policy</button><p class="warning">Instructor controls require the configured instructor token.</p></aside></div></section></div></main><script>
+const $=id=>document.getElementById(id);
+let session=newSessionId();
+let busy=false;
+let account=null;
+let terms=null;
+let authMode='signin';
+let authBusy=true;
+function newSessionId(){return globalThis.crypto?.randomUUID?.() || String(Date.now());}
+async function api(url, body, method = 'POST', auth = false) {
+    const options = {method: body === undefined ? 'GET' : method, headers: {}};
+    if (auth) options.headers['X-Instructor-Token'] = $('token').value;
+    if (body !== undefined) {
+        options.headers['Content-Type'] = 'application/json';
+        options.body = JSON.stringify(body);
+    }
+    const response = await fetch(url, options);
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        const validation = Array.isArray(data.detail) && data.detail[0];
+        const message = data.detail?.message || (typeof data.detail === 'string' && data.detail) ||
+            (validation && validation.loc?.at(-1) + ': ' + validation.msg) ||
+            'Request failed (' + response.status + '). Check that Smart Zajel is running.';
+        if (!url.startsWith('/api/auth/') && (response.status === 401 || data.detail?.code === 'terms_required')) {
+            syncAccount();
+        }
+        const code = data.detail?.provider_code;
+        throw Error(code && /^[a-z0-9_]{1,80}$/.test(code) ? message + ' (' + code + ')' : message);
+    }
+    return data;
+}
+async function checkModel() {
+    $('test-model').disabled = true;
+    $('model-status').textContent = 'Checking model connection…';
+    try {
+        const response = await api('/api/model/check', {});
+        $('mode').textContent = response.model;
+        $('model-status').textContent = 'Verified generation with ' + response.model;
+    } catch (error) {
+        $('mode').textContent = 'Model needs attention';
+        $('model-status').textContent = error.message;
+    } finally {
+        $('test-model').disabled = false;
+    }
+}
+function el(tag,text,cls){let e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}function fill(t){$('question').value=t;$('question').focus()}function view(i){$('student').classList.toggle('hide',i);$('instructor').classList.toggle('hide',!i);$('st').classList.toggle('active',!i);$('it').classList.toggle('active',i);if(i)refresh()}
+function newChat() {
+    if (busy) return;
+    resetChat();
+}
+function resetChat() {
+    session = newSessionId();
+    $('chat').replaceChildren(el('div', 'New chat. What would you like to study?', 'msg assistant'));
+    $('sources').replaceChildren();
+    $('citation-title').classList.add('hide');
+    $('trace').replaceChildren();
+    $('route').textContent = 'Waiting';
+    $('monitor').textContent = 'Monitor';
+    $('status').textContent = 'Ready';
+}
+function inlineMarkdown(element, text) {
+    const chunks = text.split(/(`[^`\n]+`|\*\*[^*\n]+\*\*)/g);
+    for (const chunk of chunks) {
+        if (chunk.startsWith('`') && chunk.endsWith('`')) element.append(el('code', chunk.slice(1, -1)));
+        else if (chunk.startsWith('**') && chunk.endsWith('**')) element.append(el('strong', chunk.slice(2, -2)));
+        else element.append(document.createTextNode(chunk));
+    }
+}
+function renderAnswer(text) {
+    const container = el('div', '', 'answer');
+    let code = null;
+    for (const line of text.split('\n')) {
+        if (line.trimStart().startsWith('```')) {
+            if (code === null) code = [];
+            else {
+                const pre = el('pre', '');
+                pre.append(el('code', code.join('\n')));
+                pre.dir = 'ltr';
+                container.append(pre);
+                code = null;
+            }
+        } else if (code !== null) {
+            code.push(line);
+        } else if (line.trim()) {
+            const heading = /^#{1,6}\s+(.+)$/.exec(line);
+            const block = el(heading ? 'h3' : 'div', '', 'msg-text');
+            inlineMarkdown(block, heading ? heading[1] : line.replace(/^[-*] /, '• '));
+            container.append(block);
+        }
+    }
+    if (code?.length) container.append(el('pre', code.join('\n')));
+    return container;
+}
+function msg(t, role) {
+    const node = el('div', '', 'msg ' + role);
+    node.dir = 'auto';
+    if (role === 'assistant') node.append(renderAnswer(t));
+    else node.textContent = t;
+    $('chat').append(node);
+    $('chat').scrollTop = $('chat').scrollHeight;
+    return node;
+}
+function sourceLabel(source, className) {
+    if (!source.url) return el('span', source.title, className);
+    const link = el('a', source.title, className);
+    link.href = source.url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    return link;
+}
+function showSource(source) {
+    const card = el('div', '', 'source');
+    card.append(sourceLabel(source));
+    if (source.text) card.append(el('p', source.text, 'source-excerpt'));
+    $('sources').append(card);
+}
+function updateActivity() {
+    const homework = $('activity').value === 'homework';
+    $('assignment').classList.toggle('hide', !homework);
+    $('chapter').disabled = homework;
+}
+function example(question, homework = false) {
+    $('activity').value = homework ? 'homework' : 'course';
+    $('chapter').value = '';
+    updateActivity();
+    fill(question);
+}
+$('activity').addEventListener('change', updateActivity);
+async function send() {
+    const question = $('question').value.trim();
+    if (!question || busy || !account?.terms_accepted) return;
+    const activeSession = session;
+    busy = true;
+    $('send').disabled = true;
+    $('question').value = '';
+    $('chat').querySelector('.msg.error:last-child')?.remove();
+    const questionNode = msg(question, 'student');
+    $('status').textContent = 'Retrieving · planning · verifying';
+    try {
+        const result = await api('/api/chat', {
+            message: question,
+            session_id: session,
+            activity: $('activity').value,
+            document: $('chapter').value || null,
+        });
+        if (activeSession !== session) return;
+        const reply = msg(result.reply, 'assistant');
+        $('sources').replaceChildren();
+        $('citation-title').classList.toggle('hide', !result.sources.length);
+        for (const source of result.sources) {
+            reply.append(sourceLabel(source, 'chip'));
+            showSource(source);
+        }
+        const routeLabels = {
+            fast: 'Course explanation',
+            lecture_sources: 'Lecture sources',
+            greeting: 'Greeting',
+            protected: 'Protected path',
+            out_of_scope: 'Outside lecture scope',
+            clarification_needed: 'Clarification needed',
+        };
+        $('route').textContent = routeLabels[result.route] || 'Course tutor';
+        $('monitor').textContent = result.monitor;
+        $('count').textContent = result.disclosure_count;
+        $('trace').replaceChildren(...result.trace.map(text => el('div', text, 'trace')));
+        if (result.model) $('mode').textContent = result.model;
+        $('status').textContent = result.model && (result.route === 'fast' || result.route === 'protected')
+            ? result.model
+            : routeLabels[result.route] || 'Ready';
+        if (result.evidence) {
+            const topic = result.evidence.topic.replaceAll('_', ' ');
+            $('trace').append(el('div', 'Evidence: ' + topic, 'trace'));
+        }
+    } catch (error) {
+        if (activeSession !== session) return;
+        questionNode.remove();
+        if (!$('question').value) $('question').value = question;
+        msg(error.message, 'error');
+        $('status').textContent = 'Question ready to retry';
+    } finally {
+        if (activeSession === session) {
+            busy = false;
+            $('send').disabled = false;
+        }
+    }
+}
+$('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}});
+async function refresh(){try{let d=await api('/api/instructor/dashboard',undefined,'GET',true);$('limit').value=d.max_hint;$('analytics').replaceChildren();if(!d.evidence.length)$('analytics').append(el('p','No misconception group has reached the privacy threshold.','muted'));for(let e of d.evidence){let c=el('div','','source');c.append(el('strong',e.topic.replace('_',' ')),el('div',e.students+' distinct students','stat'),el('p','Recommendation: revisit this concept using a short tracing exercise.'));$('analytics').append(c)}$('clarifications').replaceChildren(...d.clarifications.map(c=>el('p',c.topic+': '+c.text,'source')))}catch(e){$('analytics').textContent=e.message}}
+async function publish(){try{await api('/api/instructor/clarifications',{topic:$('topic').value,text:$('clarification').value},'POST',true);refresh()}catch(e){alert(e.message)}}async function savePolicy(){try{await api('/api/instructor/policy',{max_hint:Number($('limit').value)},'PUT',true);refresh()}catch(e){alert(e.message)}}
+async function seed() {
+    try {
+        await api('/api/instructor/demo-evidence', {}, 'POST', true);
+        await refresh();
+    } catch (error) {
+        $('analytics').textContent = error.message;
+    }
+}
+api('/api/health').then(health => {
+    const local = health.provider === 'Local CPU';
+    $('mode').textContent = health.model_configured
+        ? health.model + (local ? ' · Local CPU' : '')
+        : (local ? 'Local model setup needed' : health.provider + ' API key needed');
+    if (!health.model_configured) {
+        $('model-status').textContent = local
+            ? 'Run the local model setup from the Smart Zajel project folder.'
+            : 'Set ' + health.provider.toUpperCase() + '_API_KEY in .env beside app.py, then restart the app.';
+    }
+}).catch(error => {
+    $('mode').textContent = 'Configuration needs attention';
+    $('model-status').textContent = error.message;
+});
+async function loadCourse() {
+    const viewer = account;
+    try {
+        const course = await api('/api/course');
+        if (account !== viewer) return;
+        renderCourse(course);
+    } catch (error) {
+        if (account === viewer) $('documents').textContent = error.message;
+    }
+}
+function renderCourse(course) {
+    $('assignment').textContent = course.assignment.statement;
+    $('chapter').replaceChildren(new Option('Both chapters', ''));
+    $('documents').replaceChildren();
+    $('topic').replaceChildren();
+    for (const document of course.documents) {
+        const option = el('option', document.title);
+        option.value = document.id;
+        $('chapter').append(option);
+        const card = el('div', '', 'source');
+        card.append(sourceLabel(document), el('p', document.pages + ' PDF pages'));
+        $('documents').append(card);
+    }
+    for (const topic of course.topics) {
+        const option = el('option', topic.label);
+        option.value = topic.id;
+        $('topic').append(option);
+    }
+    $('topic').value = 'termination';
+    updateActivity();
+}
+
+function setAuthMode(mode) {
+    authMode = mode;
+    const signup = mode === 'signup';
+    const accept = mode === 'accept';
+    const consent = signup || accept;
+    const heading = signup ? 'Create an account' : accept ? 'Review and accept' : 'Sign in';
+    $('auth-title').textContent = heading;
+    $('auth-submit').textContent = accept ? 'Continue to the tutor' : heading;
+    $('auth-tabs').classList.toggle('hide', accept);
+    $('auth-switch').classList.toggle('hide', !accept);
+    $('select-signin').setAttribute('aria-pressed', String(!signup));
+    $('select-signup').setAttribute('aria-pressed', String(signup));
+    $('auth-name-group').classList.toggle('hide', !signup);
+    $('auth-name').disabled = !signup;
+    $('auth-name').required = signup;
+    $('auth-credentials').classList.toggle('hide', accept);
+    for (const id of ['auth-email', 'auth-password']) $(id).disabled = accept;
+    $('auth-password').autocomplete = signup ? 'new-password' : 'current-password';
+    $('auth-password').minLength = signup ? 8 : 1;
+    $('auth-agreement').classList.toggle('hide', !consent);
+    $('auth-consent').disabled = !consent;
+    $('auth-consent').required = consent;
+    $('auth-consent').checked = false;
+    $('auth-feedback').textContent = '';
+    updateAuthControls();
+}
+
+function updateAuthControls() {
+    $('auth-shell').setAttribute('aria-busy', String(authBusy));
+    $('auth-submit').disabled = authBusy || (authMode !== 'signin' && !terms);
+    $('select-signin').disabled = authBusy;
+    $('select-signup').disabled = authBusy;
+}
+
+function showAccount(next) {
+    account = next;
+    const active = Boolean(next?.terms_accepted);
+    $('auth-shell').classList.toggle('hide', active);
+    $('workspace').classList.toggle('hide', !active);
+    $('workspace-nav').classList.toggle('hide', !active);
+    $('account-label').textContent = active ? next.name : '';
+    $('auth-form').reset();
+    $('question').value = '';
+    $('token').value = '';
+    $('count').textContent = '0';
+    $('analytics').replaceChildren();
+    $('clarifications').replaceChildren();
+    $('documents').replaceChildren();
+    busy = false;
+    $('send').disabled = false;
+    resetChat();
+    view(false);
+    if (active) loadCourse();
+    else setAuthMode(next ? 'accept' : 'signin');
+}
+
+async function loadTerms() {
+    terms = await api('/api/terms');
+    $('terms-version').textContent = terms.version;
+    $('terms-content').replaceChildren(...terms.sections.flatMap(section =>
+        [el('h3', section.title), el('p', section.text)]));
+    updateAuthControls();
+}
+
+async function syncAccount() {
+    try {
+        const result = await api('/api/auth/me');
+        showAccount(result.account);
+        if (result.account && !result.account.terms_accepted) await loadTerms();
+    } catch (error) {
+        $('auth-feedback').textContent = error.message;
+    } finally {
+        authBusy = false;
+        updateAuthControls();
+    }
+}
+
+$('select-signin').addEventListener('click', () => setAuthMode('signin'));
+$('select-signup').addEventListener('click', () => setAuthMode('signup'));
+$('auth-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (authBusy) return;
+    authBusy = true;
+    updateAuthControls();
+    $('auth-feedback').textContent = '';
+    const payload = authMode === 'accept' ? {} : {
+        email: $('auth-email').value.trim(), password: $('auth-password').value,
+    };
+    if (authMode === 'signup') payload.name = $('auth-name').value.trim();
+    if (authMode !== 'signin') Object.assign(payload, {accepted: $('auth-consent').checked, version: terms?.version});
+    try {
+        const result = await api('/api/auth/' + authMode, payload);
+        showAccount(result.account);
+    } catch (error) {
+        $('auth-feedback').textContent = error.message;
+    } finally {
+        authBusy = false;
+        updateAuthControls();
+    }
+});
+for (const control of document.querySelectorAll('[data-terms]')) {
+    control.addEventListener('click', async () => {
+        try {
+            if (!terms) await loadTerms();
+            if (!$('terms-dialog').open) $('terms-dialog').showModal();
+        } catch (error) {
+            alert(error.message);
+        }
+    });
+}
+for (const control of document.querySelectorAll('[data-signout]')) {
+    control.addEventListener('click', async () => {
+        control.disabled = true;
+        try {
+            await api('/api/auth/signout', {});
+            showAccount(null);
+        } catch (error) {
+            alert(error.message);
+        } finally {
+            control.disabled = false;
+        }
+    });
+}
+loadTerms().catch(error => { if (!terms) $('auth-feedback').textContent = error.message; });
+syncAccount();
+</script></html>

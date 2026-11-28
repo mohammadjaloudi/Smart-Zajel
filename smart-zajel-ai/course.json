@@ -1,0 +1,877 @@
+{
+  "documents": [
+    {
+      "id": "ch01",
+      "title": "Chapter 1 · Introduction",
+      "filename": "Ch_01_Introduction.pdf",
+      "pages": 21,
+      "searchable_pages": 20,
+      "url": "/api/slides/ch01"
+    },
+    {
+      "id": "ch02",
+      "title": "Chapter 2 · Linked Lists",
+      "filename": "Ch_02_Linked Lists(2).pdf",
+      "pages": 61,
+      "searchable_pages": 58,
+      "url": "/api/slides/ch02"
+    }
+  ],
+  "passages": [
+    {
+      "id": "ch01-2-1",
+      "document_id": "ch01",
+      "page": 2,
+      "heading": "Structures",
+      "title": "Chapter 1 · Introduction · PDF p. 2",
+      "url": "/api/slides/ch01#page=2",
+      "text": "Structures\n• Arrays:\n– Give you a way to group a lot of related pieces of data together.\n– All elements have the same data type as the array name\n• Parallel Arrays:\n– To group a related fields of different types, you can use parallel arrays.\n– Disadvantages:\n• You have to use different array names instead of a single name.\n• Any change in the order of the elements in an array should be\nfollowed with a similar change in the other arrays."
+    },
+    {
+      "id": "ch01-2-2",
+      "document_id": "ch01",
+      "page": 2,
+      "heading": "Structures (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 2",
+      "url": "/api/slides/ch01#page=2",
+      "text": "Structures (cont’d.)\n• Structure (record) : is a collection of one or more\nvariables, possibly of different data types, grouped\ntogether under a single name.\n– User-defined (derived) data type.\nID\nName\nAddress   Fields / Members\nAge\nPhone\n– Structure declaration consists of a list of fields, each of which\ncan have any type."
+    },
+    {
+      "id": "ch01-3-1",
+      "document_id": "ch01",
+      "page": 3,
+      "heading": "Structures (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 3",
+      "url": "/api/slides/ch01#page=3",
+      "text": "Structures (cont’d.)\n• Structure declaration\n– struct keyword is used to declare a structure.\nstruct <optional tag>{\n<field 1>;\n<field 2>;\n...\n}   <variable list> ;\n– Ex:\nstruct st{\nint Id;\nchar Name[20];\nchar Address[64];\nint Age;\n} A, B, C, D;\n– A, B, C and D are variables of type struct st"
+    },
+    {
+      "id": "ch01-3-2",
+      "document_id": "ch01",
+      "page": 3,
+      "heading": "Structures (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 3",
+      "url": "/api/slides/ch01#page=3",
+      "text": "Structures (cont’d.)\n• To create a new variable of the new type, we can\nstruct st a, b;\n• You can define the variables using the optional tag alone.\nst a, b;\n• To define a pointer to structure.\nstruct st* P;     or   st* p;\n• To define an array of structures.\nstruct st X[10];       or   st X[10];"
+    },
+    {
+      "id": "ch01-4-1",
+      "document_id": "ch01",
+      "page": 4,
+      "heading": "Structures (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 4",
+      "url": "/api/slides/ch01#page=4",
+      "text": "Structures (cont’d.)\n• Membership operator ( . )\n– The (.) is the membership operator, which is used to access a\nspecific field inside the data structure\nstruct st a;\na.Id = 35 ;\nstrcpy(a.Name, \"Ali\");\ncin>> a.Address;\na.Age= 21;\n• Arrow operator (->)\n– when we use a pointer to a structure , the arrow operator ( -> )\nis used to access the fields inside the structure.\nstruct st * p; // declares a pointer to a structure\np = & a;        // makes p points to a\ncout<< p->Id;   // the same as cout<< (*p).id;\ncout<< p->Name;\ncin>> p->Age;"
+    },
+    {
+      "id": "ch01-4-2",
+      "document_id": "ch01",
+      "page": 4,
+      "heading": "Structures (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 4",
+      "url": "/api/slides/ch01#page=4",
+      "text": "Structures (cont’d.)\n• typedef:\n– typedef defines and names a new type, allowing its use\nthroughout the program.\ntypedef int INTEGER;\n– typedefs usually occur just after the #define and #include\nstatements in a file.\n– A structure type is usually defined near to the start of a file\nusing a typedef statement.\n– Ex:\ntypedef struct{                            STUDENT s, *p , A[10];\nint Id;                            s.Id = 10;\nchar Name[20];                     p = & s;\nchar Address[64];                  p->Id = 20;\nint Age;                           A[0].Id=30;\n} STUDENT;                                 A[1].Id=40;"
+    },
+    {
+      "id": "ch01-5-1",
+      "document_id": "ch01",
+      "page": 5,
+      "heading": "Structures Initialization",
+      "title": "Chapter 1 · Introduction · PDF p. 5",
+      "url": "/api/slides/ch01#page=5",
+      "text": "Structures Initialization\n• Brace Initialization (Aggregate Initialization) (C / C++)\nSTUDENT a = { 35, \"Ali\", \"Nablus\", 20 };\n• Designated Initializers (C++20 and later)\nSTUDENT a = { .Id = 35, .Name = \"Ali\", .Address = \"Nablus\", .Age = 20 };\nor\nSTUDENT a = { .Id {35}, .Name {\"Ali“}, .Address {\"Nablus“}, .Age {20} };\n– [C++20's designated initializers are more restricted than C99 ]\n• Designators in the initialization expression must have the same\norder of data members.\n• You cannot mix regular initialization with designators.\n• There can be only one designator for a data member.\n• You cannot nest designators"
+    },
+    {
+      "id": "ch01-5-2",
+      "document_id": "ch01",
+      "page": 5,
+      "heading": "Structures Initialization (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 5",
+      "url": "/api/slides/ch01#page=5",
+      "text": "Structures Initialization (cont’d.)\n• Constructor Initialization (C++)\nstruct Point {\nint x;\nint y;;\n// Constructor\nPoint(int xValue, int yValue) : x(xValue), y(yValue) {}\n};\nint main() {\nPoint p(5, 10);\ncout << \"P = [\" << p.x<< \" , \" << p.y << \"]\" << endl;\n•      Default Member Initializers (C++11 and later):\nstruct Point {\nint x = 1;\nint y = 1;\n};"
+    },
+    {
+      "id": "ch01-6-1",
+      "document_id": "ch01",
+      "page": 6,
+      "heading": "Structures (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 6",
+      "url": "/api/slides/ch01#page=6",
+      "text": "Structures (cont’d.)\n• Nested structures (structures within structures)\n– Structures can contain other structures as members.\nstruct date{\nint day; int month; int year;\n};\nstruct person{\nint id;\nchar name[20];\ndate birthdate;                                            Output:\n};\nID: 10\nvoid main()                                                    Name: Ali\n{                                                              Birthday: 10/5/2007\nperson a = {10, \"Ali\", {10,5,2007}};\ncout<<\"ID:\"<<\"\\t\"<<a.id<<endl;\ncout<<\"Name:\"<<\"\\t\"<<a.name<<endl;\ncout<<“Birthdate: \"<<\na.birthdate.day<<\"/\"<<a.birthdate.month<<\"/\"\n<<a.birthdate.year<<endl;\n}"
+    },
+    {
+      "id": "ch01-6-2",
+      "document_id": "ch01",
+      "page": 6,
+      "heading": "Structures (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 6",
+      "url": "/api/slides/ch01#page=6",
+      "text": "Structures (cont’d.)\n• Note:\n– A structure can contain instances of other structures\n– A structure cannot contain an instance of itself\n• An attempt to do so would lead to infinite recursion.\nstruct Node{\nint data;\nNode next;\n};\n– A structure can contain a member that is a pointer to the\nsame structure type (self-referential structure).\nstruct Node{\nint data;\nNode* next;\n};"
+    },
+    {
+      "id": "ch01-7-1",
+      "document_id": "ch01",
+      "page": 7,
+      "heading": "Algorithm Analysis",
+      "title": "Chapter 1 · Introduction · PDF p. 7",
+      "url": "/api/slides/ch01#page=7",
+      "text": "Algorithm Analysis\n• The theoretical study of computer-program\nperformance and resource usage.\n• What’s more important than performance?\n•modularity                                     •user-friendliness\n•correctness                                    •programmer time\n•maintainability                                •simplicity\n•functionality                                  •extensibility\n•robustness                                     •reliability"
+    },
+    {
+      "id": "ch01-7-2",
+      "document_id": "ch01",
+      "page": 7,
+      "heading": "Kinds of Analyses",
+      "title": "Chapter 1 · Introduction · PDF p. 7",
+      "url": "/api/slides/ch01#page=7",
+      "text": "Kinds of Analyses\n Worst-case: (usually)\n• T(n) =maximum time of algorithm on any input of size n.\n Average-case: (sometimes)\n• T(n) =expected time of algorithm over all inputs of size n.\n• Need assumption of statistical distribution of inputs.\n Best-case: (bogus)\n• Cheat with a slow algorithm that works fast on some input."
+    },
+    {
+      "id": "ch01-8-1",
+      "document_id": "ch01",
+      "page": 8,
+      "heading": "Machine-Independent Time",
+      "title": "Chapter 1 · Introduction · PDF p. 8",
+      "url": "/api/slides/ch01#page=8",
+      "text": "Machine-Independent Time\nWhat is the worst-case time?\n•It depends on the speed of our computer:\n•relative speed (on the same machine),\n•absolute speed (on different machines).\nBIG IDEA:\n•Ignore machine-dependent constants.\n•Look at growth of T(n) as n→∞.\n“Asymptotic Analysis”"
+    },
+    {
+      "id": "ch01-8-2",
+      "document_id": "ch01",
+      "page": 8,
+      "heading": "Algorithm Analysis: The Big-O Notation",
+      "title": "Chapter 1 · Introduction · PDF p. 8",
+      "url": "/api/slides/ch01#page=8",
+      "text": "Algorithm Analysis: The Big-O Notation\n• Analyze algorithm after design\n• Example\n– 50 packages delivered to 50 different houses\n– 50 houses one mile apart, in the same area\nFIGURE 1-1 Gift shop and each dot representing a house\nRef: Data Structures Using C++ 2E, by D.S. Malik"
+    },
+    {
+      "id": "ch01-9-1",
+      "document_id": "ch01",
+      "page": 9,
+      "heading": "Algorithm Analysis: The Big-O Notation (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 9",
+      "url": "/api/slides/ch01#page=9",
+      "text": "Algorithm Analysis: The Big-O Notation (cont’d.)\n• Example (cont’d.)\n– Driver picks up all 50 packages\n– Drives one mile to first house, delivers first package\n– Drives another mile, delivers second package\n– Drives another mile, delivers third package, and so on\n– Distance driven to deliver packages\n• 1+1+1+… +1 = 50 miles\n– Total distance traveled: 50 + 50 = 100 miles\nFIGURE 1-2 Package delivering scheme"
+    },
+    {
+      "id": "ch01-9-2",
+      "document_id": "ch01",
+      "page": 9,
+      "heading": "Algorithm Analysis: The Big-O Notation (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 9",
+      "url": "/api/slides/ch01#page=9",
+      "text": "Algorithm Analysis: The Big-O Notation (cont’d.)\n• Example (cont’d.)\n– Similar route to deliver another set of 50 packages\n• Driver picks up first package, drives one mile to the first\nhouse, delivers package, returns to the shop\n• Driver picks up second package, drives two miles, delivers\nsecond package, returns to the shop\n– Total distance traveled\n• 2 * (1+2+3+…+50) = 2550 miles\nFIGURE 1-3 Another package delivery scheme"
+    },
+    {
+      "id": "ch01-10-1",
+      "document_id": "ch01",
+      "page": 10,
+      "heading": "Algorithm Analysis: The Big-O Notation (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 10",
+      "url": "/api/slides/ch01#page=10",
+      "text": "Algorithm Analysis: The Big-O Notation (cont’d.)\n• Example (cont’d.)\n– n packages to deliver to n houses, each one mile apart\n– First scheme: total distance traveled\n• 1+1+1+… +n = 2n miles\n• Function of n\n– Second scheme: total distance traveled\n• 2 * (1+2+3+…+n) = 2*(n(n+1) / 2) = n2+n\n• Function of n2"
+    },
+    {
+      "id": "ch01-10-2",
+      "document_id": "ch01",
+      "page": 10,
+      "heading": "Algorithm Analysis: The Big-O Notation (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 10",
+      "url": "/api/slides/ch01#page=10",
+      "text": "Algorithm Analysis: The Big-O Notation (cont’d.)\n• Analyzing an algorithm\n– Count number of operations performed\n• Not affected by computer speed\nTABLE 1-1 Various values of n, 2n, n2, and n2 + n"
+    },
+    {
+      "id": "ch01-11-1",
+      "document_id": "ch01",
+      "page": 11,
+      "heading": "Algorithm Analysis: The Big-O Notation (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 11",
+      "url": "/api/slides/ch01#page=11",
+      "text": "Algorithm Analysis: The Big-O Notation (cont’d.)\n• Search algorithm\n– n: represents list size\n– f(n): count function\n• Number of comparisons in search algorithm\n– c: units of computer time to execute one operation\n– cf(n): computer time to execute f(n) operations\n– Constant c depends computer speed (varies)\n– f(n): number of basic operations (constant)\n– Determine algorithm efficiency\n• Knowing how function f(n) grows as problem size grows"
+    },
+    {
+      "id": "ch01-11-2",
+      "document_id": "ch01",
+      "page": 11,
+      "heading": "Algorithm Analysis: The Big-O Notation (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 11",
+      "url": "/api/slides/ch01#page=11",
+      "text": "Algorithm Analysis: The Big-O Notation (cont’d.)\nTABLE 1-2 Growth rates of various functions"
+    },
+    {
+      "id": "ch01-12-1",
+      "document_id": "ch01",
+      "page": 12,
+      "heading": "Algorithm Analysis: The Big-O Notation (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 12",
+      "url": "/api/slides/ch01#page=12",
+      "text": "Algorithm Analysis: The Big-O Notation (cont’d.)\nTABLE 1-3 Time for f(n) instructions on a computer\nthat executes 1 billion instructions per second\nFigure 1-4 Growth rate\nof functions in Table 1-3"
+    },
+    {
+      "id": "ch01-12-2",
+      "document_id": "ch01",
+      "page": 12,
+      "heading": "Algorithm Analysis: The Big-O Notation (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 12",
+      "url": "/api/slides/ch01#page=12",
+      "text": "Algorithm Analysis: The Big-O Notation (cont’d.)\n• Notation useful in describing algorithm behavior\n– Shows how a function f(n) grows as n increases without\nbound\n• Asymptotic\n– Study of the function f as n becomes larger and larger\nwithout bound\n– Examples of functions\n• g(n)=n2 (no linear term)\n• f(n)=n2 + 4n + 20"
+    },
+    {
+      "id": "ch01-13-1",
+      "document_id": "ch01",
+      "page": 13,
+      "heading": "Algorithm Analysis: The Big-O Notation (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 13",
+      "url": "/api/slides/ch01#page=13",
+      "text": "Algorithm Analysis: The Big-O Notation (cont’d.)\n• As n becomes larger and larger\n– Term 4n + 20 in f(n) becomes insignificant\n– Term n2 becomes dominant term\nTABLE 1-4 Growth rate of n2 and n2 + 4n + 20n"
+    },
+    {
+      "id": "ch01-13-2",
+      "document_id": "ch01",
+      "page": 13,
+      "heading": "Algorithm Analysis: The Big-O Notation (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 13",
+      "url": "/api/slides/ch01#page=13",
+      "text": "Algorithm Analysis: The Big-O Notation (cont’d.)\n• Algorithm analysis\n– If function complexity can be described by complexity\nof a quadratic function without the linear term\n• We say the function is of O(n2) or Big-O of n2\n• Let f and g be real-valued functions\n– Assume f and g nonnegative\n• For all real numbers n, f(n) >= 0 and g(n) >= 0\n• f(n) is Big-O of g(n): written f(n) = O(g(n))\n– If there exists positive constants c and n0 such that\nf(n) <= cg(n) for all n >= n0"
+    },
+    {
+      "id": "ch01-14-1",
+      "document_id": "ch01",
+      "page": 14,
+      "heading": "Algorithm Analysis: The Big-O Notation (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 14",
+      "url": "/api/slides/ch01#page=14",
+      "text": "Algorithm Analysis: The Big-O Notation (cont’d.)\nTABLE 1-5 Some Big-O functions that appear in algorithm analysis"
+    },
+    {
+      "id": "ch01-15-1",
+      "document_id": "ch01",
+      "page": 15,
+      "heading": "Recursion",
+      "title": "Chapter 1 · Introduction · PDF p. 15",
+      "url": "/api/slides/ch01#page=15",
+      "text": "Recursion\n• Recursion\n– Process of solving a problem by reducing it to smaller\nversions of itself\n• Example: factorial problem\n– 5!\n• 5 x 4 x 3 x 2 x 1 =120              (direct solution)\n– If n is a non-negative\n• Factorial of n (n!) defined as follows:\n!=\n!=              ×            −          ! if n > 0   (recursive solution)"
+    },
+    {
+      "id": "ch01-15-2",
+      "document_id": "ch01",
+      "page": 15,
+      "heading": "Recursive Definitions",
+      "title": "Chapter 1 · Introduction · PDF p. 15",
+      "url": "/api/slides/ch01#page=15",
+      "text": "Recursive Definitions\n• Direct solution\n– Right side of the equation contains no recursive call.\n• Recursive definition\n– A definition in which something is defined in terms of a\nsmaller version of itself\n• Base case (anchor)\n– Case for which the solution is obtained directly\n• e.g. ( n==0 ) is the base case for the factorial problem.\n• General case\n– Case for which the solution is obtained indirectly using recursion"
+    },
+    {
+      "id": "ch01-16-1",
+      "document_id": "ch01",
+      "page": 16,
+      "heading": "Recursive Definitions (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 16",
+      "url": "/api/slides/ch01#page=16",
+      "text": "Recursive Definitions (cont’d.)\n• Requirements to design a recursive function\n– Understand problem requirements\n– Determine limiting conditions\n– Identify base cases, providing direct solution to each\nbase case\n– Identify general cases, providing solution to each\ngeneral case in terms of smaller versions of itself"
+    },
+    {
+      "id": "ch01-16-2",
+      "document_id": "ch01",
+      "page": 16,
+      "heading": "Recursive Definitions (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 16",
+      "url": "/api/slides/ch01#page=16",
+      "text": "Recursive Definitions (cont’d.)\n• Non-recursive (iterative) factorial function\nint nonRecFact (int num)\n{\nif(num == 0)\nreturn 1;\nint f=1;\nfor(int i= num ; i>0 ; i--)\n{\nf = f * i;\n}\nreturn f;\n}\n• Recursive factorial function\nint RecFact(int num)\n{\nif(num == 0)\nreturn 1;\nelse\nreturn num * RecFact (num -1);\n}"
+    },
+    {
+      "id": "ch01-17-2",
+      "document_id": "ch01",
+      "page": 17,
+      "heading": "Fibonacci Number",
+      "title": "Chapter 1 · Introduction · PDF p. 17",
+      "url": "/api/slides/ch01#page=17",
+      "text": "Fibonacci Number\n• Sequence: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34 . . .\n– The numbers in this sequence are called Fibonacci numbers\n• The sequence Fn of Fibonacci numbers is defined as\nfollows:\n– =0 ,         = 1 (Base case)\n– =        +          (General case)\nint FibNum(int n)\n{\nif( (n == 0) || (n == 1)) //base case\nreturn n;\nelse\nreturn FibNum(n-1) + FibNum(n-2); //recursive call\n}"
+    },
+    {
+      "id": "ch01-18-1",
+      "document_id": "ch01",
+      "page": 18,
+      "heading": "Fibonacci Number (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 18",
+      "url": "/api/slides/ch01#page=18",
+      "text": "Fibonacci Number (cont’d.)\n• Non-recursive (iterative)\nint FibNum(int n) {\nif (n == 0) return 0;\nif (n == 1) return 1;\nint prev = 0;                               // F(0)\nint current = 1;                            // F(1)\nint next;\nfor (int i = 2; i <= n; i++) {\nnext = prev + current;\nprev = current;\ncurrent = next;\n}\nreturn current;\n}"
+    },
+    {
+      "id": "ch01-18-2",
+      "document_id": "ch01",
+      "page": 18,
+      "heading": "Main Drawbacks of the Recursive Version",
+      "title": "Chapter 1 · Introduction · PDF p. 18",
+      "url": "/api/slides/ch01#page=18",
+      "text": "Main Drawbacks of the Recursive Version\n• Exponential Time Complexity: O(2ⁿ)                                                  n      Number of\nrecursive calls\n1          1\n2          3\n3          5\n4          9\n5          15\n6          25\n7          41\n8          67\n9         109\n10         177\n– Possible Solution : Dynamic programming\n• Memory usage (stack space) [Depth of recursion]\n– Requires deep recursion depth of (!).\n• Each recursive function call adds a new frame to the program's call stack.\n The Problem: The depth of the recursion is n. For a large value of n (e.g.,\n10,000), the program would attempt to make 10,000 nested function calls.\n For large n, can cause stack overflow."
+    },
+    {
+      "id": "ch01-19-1",
+      "document_id": "ch01",
+      "page": 19,
+      "heading": "Tower of Hanoi",
+      "title": "Chapter 1 · Introduction · PDF p. 19",
+      "url": "/api/slides/ch01#page=19",
+      "text": "Tower of Hanoi\n• Objective\n– Move n disks (e.g. n =64) from first needle to third needle\n• Rules\n– Only one disk can be moved at a time\n– Removed disk must be placed on one of the needles\n– A larger disk cannot be placed on top of a smaller disk"
+    },
+    {
+      "id": "ch01-19-2",
+      "document_id": "ch01",
+      "page": 19,
+      "heading": "Tower of Hanoi (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 19",
+      "url": "/api/slides/ch01#page=19",
+      "text": "Tower of Hanoi (cont’d.)\n• Case: first needle contains only one disk\n– Move disk directly from needle 1 to needle 3\n• Case: first needle contains only two disks\n– Move first disk from needle 1 to needle 2\n– Move second disk from needle 1 to needle 3\n– Move first disk from needle 2 to needle 3\n• Case: first needle contains three disks\n– ??????"
+    },
+    {
+      "id": "ch01-20-2",
+      "document_id": "ch01",
+      "page": 20,
+      "heading": "Tower of Hanoi (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 20",
+      "url": "/api/slides/ch01#page=20",
+      "text": "Tower of Hanoi (cont’d.)\n• Generalize problem to the case of 64 disks\n– Recursive algorithm in Pseudocode"
+    },
+    {
+      "id": "ch01-21-1",
+      "document_id": "ch01",
+      "page": 21,
+      "heading": "Tower of Hanoi (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 21",
+      "url": "/api/slides/ch01#page=21",
+      "text": "Tower of Hanoi (cont’d.)\n#include<iostream>\nusing namespace std;\nvoid moveDisks( int count, int src, int dst, int mid);\nint main()\n{\nint n;\ncout<<\"Enter the number of disks:\";\ncin>>n;\nmoveDisks(n , 1, 3, 2);// move n disks from 1 to 3\ncout<<\"Done\"<<endl;\nreturn 0;\n}\nvoid moveDisks( int n, int src, int dst, int mid)\n{\nif(n > 0)\n{\nmoveDisks(n-1, src, mid, dst); //recursive call\ncout<<\"Move disk #\"<< n <<\" from \"<<src<< \" to \" <<dst <<\".\"<<endl;\nmoveDisks(n-1, mid, dst, src); //recursive call\n}\n}"
+    },
+    {
+      "id": "ch01-21-2",
+      "document_id": "ch01",
+      "page": 21,
+      "heading": "Tower of Hanoi (cont’d.)",
+      "title": "Chapter 1 · Introduction · PDF p. 21",
+      "url": "/api/slides/ch01#page=21",
+      "text": "Tower of Hanoi (cont’d.)\nEnter the number of disks:3\nMove disk #1 from 1 to 3.\nMove disk #2 from 1 to 2.\nMove disk #1 from 3 to 2.\nMove disk #3 from 1 to 3.\nMove disk #1 from 2 to 1.\nMove disk #2 from 2 to 3.\nMove disk #1 from 1 to 3.\nDone\nPress any key to continue . . ."
+    },
+    {
+      "id": "ch02-3-1",
+      "document_id": "ch02",
+      "page": 3,
+      "heading": "Arrays Limitations",
+      "title": "Chapter 2 · Linked Lists · PDF p. 3",
+      "url": "/api/slides/ch02#page=3",
+      "text": "Arrays Limitations\n• Static Array\n– limitation\n• Fixed size\n• Not possible for the same array to process different data sets of\nthe same type\n– Solution\n• Declare array large enough to process a variety of data sets\n• Problem: potential memory waste\n• Dynamic Array\n• An array created during program execution\n– Prompt for array size during program execution\n– Use new operator\n• Problem: Once created, the size of the array won't change\n• Solution\n– Linked Lists"
+    },
+    {
+      "id": "ch02-4-1",
+      "document_id": "ch02",
+      "page": 4,
+      "heading": "Linked Lists",
+      "title": "Chapter 2 · Linked Lists · PDF p. 4",
+      "url": "/api/slides/ch02#page=4",
+      "text": "Linked Lists\n• Collection of components (nodes)\n– Every node (except last) contains address of the next node\n– Node components\n• Data: stores relevant information\n• Link (called next or nextNode): stores address of the next node\n Head :\n• A pointer that stores the address of the first node in the list\n– Advantages:\n• Ordering, insertion and deletion\n– Disadvantage:\n• Sequential access"
+    },
+    {
+      "id": "ch02-5-1",
+      "document_id": "ch02",
+      "page": 5,
+      "heading": "Linked Lists (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 5",
+      "url": "/api/slides/ch02#page=5",
+      "text": "Linked Lists (cont’d.)\n• Each node can be declared as a structure or as a class\ntypedef struct st{\nstring name;\nint Id;\nstring address;\nint age;\nst * next;\n}         Node;"
+    },
+    {
+      "id": "ch02-6-1",
+      "document_id": "ch02",
+      "page": 6,
+      "heading": "Linked Lists (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 6",
+      "url": "/api/slides/ch02#page=6",
+      "text": "Linked Lists (cont’d.)\n• For simplicity, we will use two fields (data and next)\n– You can modify the node declaration to add the other fields\nstruct Node {\nint data;\nNode* next;\n};\n• You can have a constructor inside the structure\nstruct Node {\nint data ; //\nNode* next = nullptr; // NULL\nNode() { data = 0; next = nullptr; }\nNode(int data_value, Node* next_ptr) : data(data_value), next(next_ptr) {}\n};\n• The variable declaration is as follows:\nNode * head; // the head points to NULL"
+    },
+    {
+      "id": "ch02-7-1",
+      "document_id": "ch02",
+      "page": 7,
+      "heading": "Linked Lists (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 7",
+      "url": "/api/slides/ch02#page=7",
+      "text": "Linked Lists (cont’d.)\n• You can also define the node as a class or as a template\nclass\nclass Node {\npublic:\nint data;\nNode * next;\nNode() : next(nullptr) {}\nNode( int item, Node * ptr = nullptr) : data(item), next(ptr){\n}\n};\ntemplate <class T>\nclass Node {\npublic:\nT data;\nNode<T>* next;\nNode() : next(nullptr) {}\nNode( T item, Node<T> * ptr = nullptr) : data(item), next(ptr) {\n}\n};"
+    },
+    {
+      "id": "ch02-8-1",
+      "document_id": "ch02",
+      "page": 8,
+      "heading": "Creating a new node",
+      "title": "Chapter 2 · Linked Lists · PDF p. 8",
+      "url": "/api/slides/ch02#page=8",
+      "text": "Creating a new node\n• Node as a simple structure:\nNode* n = new Node;\nn->data = item;\nn->next = nullptr ; // or NULL\n• Node as structure or class with a constructor\nNode* n = new Node (item, nullptr);"
+    },
+    {
+      "id": "ch02-9-1",
+      "document_id": "ch02",
+      "page": 9,
+      "heading": "Traversing a Linked List",
+      "title": "Chapter 2 · Linked Lists · PDF p. 9",
+      "url": "/api/slides/ch02#page=9",
+      "text": "Traversing a Linked List\n• Basic linked list operations\n– Search list to determine if particular item is in the list\n– Insert an item into the list\n– Delete an item from the list\n• These operations require list traversal\n– Given a pointer to list first node, we must step through list\nnodes.\n– Suppose head points to a linked list\nNode * current;\ncurrent = head;\nwhile(current != NULL)\n{\n// . . . process current\ncurrent = current->next;\n}"
+    },
+    {
+      "id": "ch02-10-1",
+      "document_id": "ch02",
+      "page": 10,
+      "heading": "Node Insertion",
+      "title": "Chapter 2 · Linked Lists · PDF p. 10",
+      "url": "/api/slides/ch02#page=10",
+      "text": "Node Insertion\n• Sorted Linked List based on the value of the data (e.g. id)\na) Empty list:\nhead = n ;\na) First node:\nn->next = head;\nhead = n;"
+    },
+    {
+      "id": "ch02-11-1",
+      "document_id": "ch02",
+      "page": 11,
+      "heading": "Node Insertion (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 11",
+      "url": "/api/slides/ch02#page=11",
+      "text": "Node Insertion (cont’d.)\nc) General case:\nn->next = p2;\np1->next = n;"
+    },
+    {
+      "id": "ch02-12-1",
+      "document_id": "ch02",
+      "page": 12,
+      "heading": "Node Insertion (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 12",
+      "url": "/api/slides/ch02#page=12",
+      "text": "Node Insertion (cont’d.)\nNode* add_node(Node* head, Node* n)\n{\nNode* p1, * p2;\nif (head == NULL) //check for empty list\n{\nhead = n;\nreturn head;\n}\nif (n->data < head->data) //check for first node\n{\nn->next = head;\nhead = n;\nreturn head;\n}\n//general case\np1 = p2 = head;\nwhile (p2 != NULL)\n{\nif (n->data < p2->data)\n{\nn->next = p2;\np1->next = n;\nreturn head;\n}"
+    },
+    {
+      "id": "ch02-13-1",
+      "document_id": "ch02",
+      "page": 13,
+      "heading": "Node Insertion (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 13",
+      "url": "/api/slides/ch02#page=13",
+      "text": "Node Insertion (cont’d.)\nelse\n{\np1=p2;\np2=p2->next ;\n}\n} //while\n//last case (last node)\nn->next = p2; // p2 is NULL\np1->next = n;\nreturn head ;\n}"
+    },
+    {
+      "id": "ch02-14-1",
+      "document_id": "ch02",
+      "page": 14,
+      "heading": "Node Deletion",
+      "title": "Chapter 2 · Linked Lists · PDF p. 14",
+      "url": "/api/slides/ch02#page=14",
+      "text": "Node Deletion\na) First node:                                             p = head;\nhead = head ->next;\ndelete p;\na) General case:\nP1->next = P2->next;\ndelete P2;"
+    },
+    {
+      "id": "ch02-15-1",
+      "document_id": "ch02",
+      "page": 15,
+      "heading": "Node Deletion (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 15",
+      "url": "/api/slides/ch02#page=15",
+      "text": "Node Deletion (cont’d.)\nc) Last node:\n// the same as in the general case\nP1->next = P2->next; // or p1->next = NULL;\ndelete P2;"
+    },
+    {
+      "id": "ch02-16-1",
+      "document_id": "ch02",
+      "page": 16,
+      "heading": "Node Deletion (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 16",
+      "url": "/api/slides/ch02#page=16",
+      "text": "Node Deletion (cont’d.)\nNode* delete_node (Node* head, int data)\n{\nNode *p1, *p2;\nif(head == NULL) // empty list\nreturn head;\np1 = p2 = head;\nif(head->data == data) // first node\n{\nhead = head->next;\ndelete (p2);\nreturn head;\n}\n// general case + last node\nwhile(p2!= NULL)\n{\nif(p2->data == data)\n{\np1->next = p2->next ;\ndelete p2;\nreturn head;"
+    },
+    {
+      "id": "ch02-17-1",
+      "document_id": "ch02",
+      "page": 17,
+      "heading": "Node Deletion (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 17",
+      "url": "/api/slides/ch02#page=17",
+      "text": "Node Deletion (cont’d.)\n}\nelse\n{\np1 = p2;\np2 = p2->next;\n}\n}//while\nreturn (head); // node was not found\n}"
+    },
+    {
+      "id": "ch02-18-1",
+      "document_id": "ch02",
+      "page": 18,
+      "heading": "Linked List Deletion",
+      "title": "Chapter 2 · Linked Lists · PDF p. 18",
+      "url": "/api/slides/ch02#page=18",
+      "text": "Linked List Deletion\n• To delete the linked list completely\nNode* delete_list(Node* head)\n{\nNode* p;\nwhile(head != NULL)\n{\np = head;\nhead = head->next ;\ndelete p;\n}\nreturn head;\n}"
+    },
+    {
+      "id": "ch02-19-1",
+      "document_id": "ch02",
+      "page": 19,
+      "heading": "Linked List Searching",
+      "title": "Chapter 2 · Linked Lists · PDF p. 19",
+      "url": "/api/slides/ch02#page=19",
+      "text": "Linked List Searching\n• To print a node you have to search the list for a given id.\nvoid print_node(Node* head, int id)               struct Node {\n{                                                     int id;\nNode* p;                                          string name;\np = head;                                         string address;\nwhile(p!=NULL)                                    int age;\n{                                                 Node* next;\nif(p->id == id)                           }\n{\ncout<<\"Id\\tName\\tAddress\\tage\"<<endl;\ncout<<p->id<<\"\\t\";\ncout<<p->name<<\"\\t\";\ncout<<p->address<<\"\\t\";\ncout<<p->age<<endl;\nreturn;\n}\np = p->next;\n}\ncout<<\"The node with the provided ID does not exist.\"<<endl;\n}"
+    },
+    {
+      "id": "ch02-20-1",
+      "document_id": "ch02",
+      "page": 20,
+      "heading": "List Printing",
+      "title": "Chapter 2 · Linked Lists · PDF p. 20",
+      "url": "/api/slides/ch02#page=20",
+      "text": "List Printing\n• To print the linked list completely\nvoid print_list(Node* head)\n{     Node* p;\np = head;\nif(head == NULL)\n{\ncout<<\"empty list\"<<endl;\nreturn ;\n}\ncout<<\"Id \\t Name \\t Address \\t age\"<<endl;\ncout<<\"=================================\"<<endl;\nwhile(p != NULL)\n{\ncout<<p->id<<\" \\t \";\ncout<<p->name<<\" \\t \";\ncout<<p->address<<\" \\t \";\ncout<<p->age<<endl;\np=p->next;\n}\n}"
+    },
+    {
+      "id": "ch02-21-1",
+      "document_id": "ch02",
+      "page": 21,
+      "heading": "Linked Lists (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 21",
+      "url": "/api/slides/ch02#page=21",
+      "text": "Linked Lists (cont’d.)\n• Main Menu:\nvoid print_menu()\n{\ncout<<\"**********Menu***********\"<<endl;\ncout<<\"1. Add a new node\"<<endl;\ncout<<\"2. Print a node\"<<endl;\ncout<<\"3. Print the list\"<<endl;\ncout<<\"4. Delete a node\"<<endl;\ncout<<\"5. Delete the list completely\"<<endl;\ncout<<\"6. Exit\"<<endl;\ncout<<\"\\n\\n                      Enter your choice:\";\n}"
+    },
+    {
+      "id": "ch02-22-1",
+      "document_id": "ch02",
+      "page": 22,
+      "heading": "Linked Lists (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 22",
+      "url": "/api/slides/ch02#page=22",
+      "text": "Linked Lists (cont’d.)\n• The main function:\nint main()\n{\nint ch, id;\nNode* head;\nhead = NULL;\nNode* n;\nwhile (true)\n{   print_menu();\ncin >> ch;\nswitch (ch)\n{\ncase 1:\nn = new Node;\nn->next = nullptr;\ncout << \"Enter the Id:\";\ncin >> n->id;\ncout << \"Enter the name:\";\ncin >> n->name;\ncout << \"Enter the address:\";\ncin >> n->address;"
+    },
+    {
+      "id": "ch02-23-1",
+      "document_id": "ch02",
+      "page": 23,
+      "heading": "Linked Lists (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 23",
+      "url": "/api/slides/ch02#page=23",
+      "text": "Linked Lists (cont’d.)\ncout << \"Enter the age\";\ncin >> n->age;\nhead = add_node(head, n);\nbreak;\ncase 2:\ncout << \"Enter the ID to print:\";\ncin >> id;\nprint_node(head, id);\nbreak;\ncase 3:\nprint_list(head);\nbreak;\ncase 4:\ncout << \"Enter the ID to delete:\";\ncin >> id;\nhead = delete_node(head, id);\nbreak;"
+    },
+    {
+      "id": "ch02-24-1",
+      "document_id": "ch02",
+      "page": 24,
+      "heading": "Linked Lists (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 24",
+      "url": "/api/slides/ch02#page=24",
+      "text": "Linked Lists (cont’d.)\ncase 5:\nhead = delete_list(head);\nbreak;\ncase 6:\nhead = delete_list(head);\nexit(0);\nbreak;\ndefault:\ncout << \"Unknown choice\" << endl;\n}//switch\nOutput:\n//Used mainly to keep the   console\n// window open        **********Menu***********\nsystem(\"PAUSE\");              1. Add a new node\n2. Print a node\nsystem(\"CLS\");                3. Print the list\n}//while                  4. Delete a node\n5. Delete the list completely\nreturn 0;                 6. Exit\n}//main\nEnter your choice:"
+    },
+    {
+      "id": "ch02-25-1",
+      "document_id": "ch02",
+      "page": 25,
+      "heading": "Doubly Linked List",
+      "title": "Chapter 2 · Linked Lists · PDF p. 25",
+      "url": "/api/slides/ch02#page=25",
+      "text": "Doubly Linked List\ntypedef struct st{\nint data;\nst * next;\nst * previous;\n}        Node;"
+    },
+    {
+      "id": "ch02-26-1",
+      "document_id": "ch02",
+      "page": 26,
+      "heading": "Doubly Linked List (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 26",
+      "url": "/api/slides/ch02#page=26",
+      "text": "Doubly Linked List (cont’d.)\n• Adding a node to a doubly inked list can be done using a\nsinge pointer\n• Traversed in either direction\nn->next = p;\nn->previous = p->previous;\np->previous = n ;\nn->previous->next = n;"
+    },
+    {
+      "id": "ch02-27-1",
+      "document_id": "ch02",
+      "page": 27,
+      "heading": "Circular linked List",
+      "title": "Chapter 2 · Linked Lists · PDF p. 27",
+      "url": "/api/slides/ch02#page=27",
+      "text": "Circular linked List\n• Traversing a circular linked list:\nNode * p;\np = head->next; // start from the second node\nwhile(p != head) // stop when you reach the first node (head)\n{\n// . . . process p\np = p->next;\n}"
+    },
+    {
+      "id": "ch02-29-1",
+      "document_id": "ch02",
+      "page": 29,
+      "heading": "List Printing (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 29",
+      "url": "/api/slides/ch02#page=29",
+      "text": "List Printing (cont’d.)\n• Recursive function to print the linked list\ncompletely\nvoid print_list ( Node * head)\n{\nif ( head == NULL ) // the anchor\nreturn;\ncout<<head->Id<<\" \\t \";\ncout<<head->name<<\" \\t \";\ncout<<head->address<<\" \\t \";\ncout<<head->age<<endl;\nprint_list ( head->next) ; // recursive call\n}"
+    },
+    {
+      "id": "ch02-30-1",
+      "document_id": "ch02",
+      "page": 30,
+      "heading": "List Printing (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 30",
+      "url": "/api/slides/ch02#page=30",
+      "text": "List Printing (cont’d.)\n• Print a Linked List in Reverse Order\n– Links in one direction\n– Cannot traverse backward starting from last node\n– The information of the first node cannot be printed until\nthe remaining nodes of the list have been printed.\nvoid printListReverse( Node * head)\n{\nif ( head == NULL ) // the anchor\nreturn;\nprintListReverse ( head->next) ; // recursive call\ncout<<head->Id<<\" \\t \";\ncout<<head->name<<\" \\t \";\ncout<<head->address<<\" \\t \";\ncout<<head->age<<endl;\n}"
+    },
+    {
+      "id": "ch02-31-1",
+      "document_id": "ch02",
+      "page": 31,
+      "heading": "std::list",
+      "title": "Chapter 2 · Linked Lists · PDF p. 31",
+      "url": "/api/slides/ch02#page=31",
+      "text": "std::list\n• It is a template class from the Standard Template Libraries (STL's)\n– Lists are sequence containers that allow constant time insert and\nerase operations anywhere within the sequence, and iteration in both\ndirections.\n– List containers are implemented as doubly-linked lists\n• A list is similar to a vector in that it can store multiple elements of\nthe same type and dynamically grow in size.\n• Two major differences between lists and vectors are:\n– You can add and remove elements from both the beginning and at the\nend of a list, while vectors are generally optimized for adding and\nremoving at the end.\n– Unlike vectors, a list does not support random access, meaning you\ncannot directly jump to a specific index, or access elements by index\nnumbers."
+    },
+    {
+      "id": "ch02-32-1",
+      "document_id": "ch02",
+      "page": 32,
+      "heading": "std::list (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 32",
+      "url": "/api/slides/ch02#page=32",
+      "text": "std::list (cont’d.)\n• to use std::list, you will need to include the list header:\n#include<list>\nusing namespace std;\n• Creating a list:\nlist<int> l1; // Creating an empty list\n// Creating list with given size and initial value\nlist<int> l2(5, 6); //size = 5 with the same initial value =6\n// Create a list called cars that will store strings\nlist<string> cars = { \"Volvo\", \"BMW\", \"Ford\", \"Mazda\" , \"Kia\"};\n// Print list elements\nfor (auto car : cars)\ncout << car << \"\\n\";\n• You cannot loop through the list elements with a traditional for\nloop combined with the .size() function.\n– It is not possible to access elements in a list by index [ ]"
+    },
+    {
+      "id": "ch02-33-1",
+      "document_id": "ch02",
+      "page": 33,
+      "heading": "std::list (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 33",
+      "url": "/api/slides/ch02#page=33",
+      "text": "std::list (cont’d.)\n•    Useful Functions\n– push_front(): (Adds an element at the beginning of a list)\n– push_back(): (Adds an element at the end of a list)\n– pop_front(): (Removes an element from the beginning of a list)\n– pop_back(): (Removes an element from the end of a list)\n– front(): (Access the first element of a list)\n– back(): (Access the last element of a list)\n– size(): (Returns the number of elements in a list)\n– empty(): (Checks whether a list is empty or not (true /false))\n– clear(): (Removes all of the contents of a list)\n– resize(): (Changes the size of a list, adding or removing elements if necessary)\n– begin():(Returns an iterator pointing to the beginning of a list)\n– end():(Returns an iterator pointing to the end of a list)\n– insert():(Inserts an element or a range of elements at a specified position in a list.\nThe position is specified by an iterator.)\n– erase():(Removes an element or a range of elements from a list. The elements to\nremove are specified using iterators..)\nSee the following link: http://w3schools.com/cpp/cpp_list.asp"
+    },
+    {
+      "id": "ch02-34-1",
+      "document_id": "ch02",
+      "page": 34,
+      "heading": "std::list (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 34",
+      "url": "/api/slides/ch02#page=34",
+      "text": "std::list (cont’d.)\n#include <iostream>\n#include<list>\nusing namespace std;\nint main() {\nlist<int> l = { 1, 7, 4, 2, 5 };\ncout << l.front() << endl; // print the first element\ncout << l.back() << endl; // print the last element\n// cout << l[0]; error undefined operator []\n// Changing the first element\nl.front() = 6;\nfor (auto i : l)\ncout << i << \" \";\ncout << endl;\n// Move iterator to the fourth element\nauto it = l.begin();\nadvance(it, 3);    // std::advance\ncout << *it << endl; // print the fourth element    = 2;\nadvance(it, -2);\ncout << *it << endl; // print the second element    = 7;\nreturn 0;\n}"
+    },
+    {
+      "id": "ch02-35-1",
+      "document_id": "ch02",
+      "page": 35,
+      "heading": "LinkedList in Java",
+      "title": "Chapter 2 · Linked Lists · PDF p. 35",
+      "url": "/api/slides/ch02#page=35",
+      "text": "LinkedList in Java\n• LinkedList is a generic class and part of the Java Collection\nFramework and is present in the java.util package.\n• The LinkedList class is almost identical to the ArrayList\n– The LinkedList class has the same methods as the ArrayList\n• While the ArrayList class and the LinkedList class can be\nused in the same way, they are built very differently.\n– The ArrayList class has a regular array inside it. When an element\nis added, it is placed into the array. If the array is not big enough, a\nnew, larger array is created to replace the old one and the old one\nis removed.\n– The LinkedList class implements a doubly-linked list data structure\nSee the following link: https://www.w3schools.com/java/java_ref_linkedlist.asp"
+    },
+    {
+      "id": "ch02-36-1",
+      "document_id": "ch02",
+      "page": 36,
+      "heading": "C++ Iterators",
+      "title": "Chapter 2 · Linked Lists · PDF p. 36",
+      "url": "/api/slides/ch02#page=36",
+      "text": "C++ Iterators\n• You have two ways to iterate over the elements of an array:\nint Arr[] = { 2 , 4 , 7 , 1 , 8 };\n1.       Using indexes\n//iterate over elements with index\nfor (int i = 0; i < 5; i++)\n{\ncout << Arr[i] << endl;\n}\n1.       Using pointers\n//iterate over elements with pointer\nfor (int *p = Arr; p < Arr + 5 ;\np++)\n{\ncout << *p << endl;\n}"
+    },
+    {
+      "id": "ch02-37-1",
+      "document_id": "ch02",
+      "page": 37,
+      "heading": "C++ Iterators (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 37",
+      "url": "/api/slides/ch02#page=37",
+      "text": "C++ Iterators (cont’d.)\n• How to traverse and access data within a container class\nwithout exposing the internal structure of the container?\n Iterate like a pointer over elements\n An iterator is any object that, pointing to some element in a\nrange of elements (such as a container)\n It has the ability to iterate through the elements of that range using a\nset of operators (with at least the increment (++) and dereference (*)\noperators).\n Each container type (such as vector, list or string) has a\nspecific iterator type designed to iterate through its elements.\n In STL containers like vector and list, the iterator is defined as\ninner class. (vector::iterator)"
+    },
+    {
+      "id": "ch02-38-1",
+      "document_id": "ch02",
+      "page": 38,
+      "heading": "C++ Iterators (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 38",
+      "url": "/api/slides/ch02#page=38",
+      "text": "C++ Iterators (cont’d.)\n#include<iostream>\n#include<vector>\nusing namespace std;                                                          10\n20\nint main()\n{                                                                             30\nvector <int> v1 = { 10, 20, 30, 40,50 };                                  40\nvector <int> ::iterator it;                                               50\nfor(it = v1.begin() ; it < v1.end() ; ++it)\ncout << *it << endl;\nVolvo\nBMW\nFord\nvector <string> cars = { \"Volvo\", \"BMW\", \"Ford\", \"Mazda\" , \"Kia\" };   Mazda\nfor (auto it2= cars.begin(); it2 < cars.end(); ++it2)\ncout << *it2 << endl;                                                 Kia\nh\nstring str = \"hello\";                                                 e\nfor (auto it3 = str.begin(); it3 < str.end(); ++it3)\ncout << *it3 << endl;\nl\nl\nreturn 0;                                                             o\n}"
+    },
+    {
+      "id": "ch02-39-1",
+      "document_id": "ch02",
+      "page": 39,
+      "heading": "C++ Iterators (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 39",
+      "url": "/api/slides/ch02#page=39",
+      "text": "C++ Iterators (cont’d.)\n• begin() and end() are functions that belong to data\nstructures, such as vector and list.\n– They do not belong to the iterator itself. Instead, they are used\nwith iterators to access and iterate through the elements of these\ndata structures.\n– begin() returns an iterator that points to the first element of\nthe data structure.\n– end() returns an iterator that points to one position after the\nlast element.\n Linked containers like std::list use a sentinel/dummy node to\nsimplify implementation.\n For list (doubly linked list):The container keeps a circular sentinel node (a\ndummy node) whose next points to the first element, and prev points to the\nlast element.\n If the list is empty, begin() and end() return an iterator to the same node\n(dummy node) this sentinel node’s next and prev point back to itself."
+    },
+    {
+      "id": "ch02-40-1",
+      "document_id": "ch02",
+      "page": 40,
+      "heading": "C++ Iterators (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 40",
+      "url": "/api/slides/ch02#page=40",
+      "text": "C++ Iterators (cont’d.)\n• sentinel/dummy node in doubly linked list"
+    },
+    {
+      "id": "ch02-41-1",
+      "document_id": "ch02",
+      "page": 41,
+      "heading": "Benefits of the Dummy Node:",
+      "title": "Chapter 2 · Linked Lists · PDF p. 41",
+      "url": "/api/slides/ch02#page=41",
+      "text": "Benefits of the Dummy Node:\nCode Simplification:\nNo need to check whether the list is empty during insertion or deletion.\nThere is always at least one node.\nIterator Convenience:\nbegin() = the first element (or the dummy node if the list is empty).\nend() = points past the last element (actually the dummy node itself).\nCleaner Operations:\nInsertion and deletion at the beginning or the end are no different from operations in\nthe middle.\n41"
+    },
+    {
+      "id": "ch02-42-1",
+      "document_id": "ch02",
+      "page": 42,
+      "heading": "C++ Iterators (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 42",
+      "url": "/api/slides/ch02#page=42",
+      "text": "C++ Iterators (cont’d.)\n• Some fundamental operations that can be performed on iterators\nOperations                                Description\n*itr                                      returns the element at the current position\nreturns the member value m of the object pointed by\nitr->m\nthe iterator and is equivalent to (*itr).m\n++itr                                     moves iterator to the next position\n-–itr                                     moves iterator to the previous position\nitr + i                                   moves iterator by i positions\nreturns true if the positions pointed by the iterators\nitr1 == itr2\nare the same\nreturns true if the positions pointed by the iterators\nitr1 != itr2\nare not the same\nitr = itr1                                assigns the position pointed by itr1 to the itr iterator"
+    },
+    {
+      "id": "ch02-43-1",
+      "document_id": "ch02",
+      "page": 43,
+      "heading": "C++ Iterators (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 43",
+      "url": "/api/slides/ch02#page=43",
+      "text": "C++ Iterators (cont’d.)\n• Why Use Iterators?\n– Support for algorithms: The C++ Standard Library provides a wide\nrange of algorithms that can be used with iterators, such as\nstd::find() and std::sort(). These algorithms allow us to perform\ncommon operations on containers.\n– Memory efficiency: Iterators allow us to process large datasets one\nelement at a time without loading the entire dataset at once,\nresulting in memory efficiency.\n– Consistency: Iterators provide a way to access and manipulate data\nof different types of containers in a consistent way. We can use the\nsame iterator syntax for vectors, lists, or any other container.\n– Simplification of code: Iterators can simplify the code by hiding the\ndetails of iterating over the container, thus making the code more\nreadable."
+    },
+    {
+      "id": "ch02-44-1",
+      "document_id": "ch02",
+      "page": 44,
+      "heading": "C++ Iterators (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 44",
+      "url": "/api/slides/ch02#page=44",
+      "text": "C++ Iterators (cont’d.)\n• Iterator Types: the C++ STL provides five types of\niterators:\n– Input Iterator\n– Output Iterator\n– Forward Iterator\n– Bidirectional Iterator\n– Random-access-iterator"
+    },
+    {
+      "id": "ch02-45-1",
+      "document_id": "ch02",
+      "page": 45,
+      "heading": "Examples",
+      "title": "Chapter 2 · Linked Lists · PDF p. 45",
+      "url": "/api/slides/ch02#page=45",
+      "text": "Examples\n• Bidirectional Iterator\n#include<iostream>\n#include<list>\nusing namespace std;\nint main()\n{\nlist <int> l = { 10, 20, 30, 40,50 };\nlist<int>::iterator itr1; // bidirectional iterator\nitr1 = l.begin();\ncout << *itr1 << endl; // dereference operator (read)\n++itr1;\n*itr1 = 15; // write\ncout << *itr1 << endl; // display the updated 2nd element = 15\nitr1++;\ncout << *itr1 << endl; // display the 3rd element = 30\n//cout << itr1[1]; error\n//itr1 = it1 - 2; error\n--itr1;\n--itr1;\ncout << *itr1 << endl; // display the 1st element = 10\nreturn 0;\n}"
+    },
+    {
+      "id": "ch02-46-1",
+      "document_id": "ch02",
+      "page": 46,
+      "heading": "Examples",
+      "title": "Chapter 2 · Linked Lists · PDF p. 46",
+      "url": "/api/slides/ch02#page=46",
+      "text": "Examples\n• Random-access-iterator\n#include<iostream>\n#include<vector>\nusing namespace std;\nint main()\n{\nvector <int> v = { 10, 20, 30, 40,50 };\nvector<int>::iterator itr2; // random iterator\nitr2 = v.begin();\ncout << *itr2 << endl; // dereference operator (read)\n++itr2;\n*itr2 = 15; // write\ncout << *itr2 << endl; // display the updated 2nd element = 15\nitr2++;\ncout << *itr2 << endl; // display the 3rd element = 30\nitr2 = v.begin();\ncout << itr2[2] << endl; // display the 3rd element\nitr2 = itr2 + 3;\ncout << *itr2 << endl; // display the 4th element = 40\nreturn 0;\n}"
+    },
+    {
+      "id": "ch02-47-1",
+      "document_id": "ch02",
+      "page": 47,
+      "heading": "Case Study: Circular Doubly Linked List",
+      "title": "Chapter 2 · Linked Lists · PDF p. 47",
+      "url": "/api/slides/ch02#page=47",
+      "text": "Case Study: Circular Doubly Linked List\n• Template Class Node\n– 2 pointers : next and prev\n• Template Class MyDList\n– Inner class iterator\n– 2 pointers: head and tail"
+    },
+    {
+      "id": "ch02-48-1",
+      "document_id": "ch02",
+      "page": 48,
+      "heading": "Template Class Node",
+      "title": "Chapter 2 · Linked Lists · PDF p. 48",
+      "url": "/api/slides/ch02#page=48",
+      "text": "Template Class Node\ntemplate <class T>\nclass Node {\npublic:\nT data;\nNode<T>* next, *prev;\nNode() : next(nullptr) , prev(nullptr) {}\nNode(const T& item, Node<T>* next_ptr=nullptr, Node<T>* prev_ptr = nullptr)\n:data(item), next(next_ptr) , prev(prev_ptr) {\n}\n};"
+    },
+    {
+      "id": "ch02-49-1",
+      "document_id": "ch02",
+      "page": 49,
+      "heading": "Template Class MyDList",
+      "title": "Chapter 2 · Linked Lists · PDF p. 49",
+      "url": "/api/slides/ch02#page=49",
+      "text": "Template Class MyDList\n#include<iostream>\n#include \"Node.h\"\nusing namespace std;\n// Linked MyDList class\ntemplate <class T>\nclass MyDList {\nprivate:\nNode<T>* head;\nNode<T>* tail;\npublic:\nMyDList() {\n// Create the dummy head Node\nhead = tail = new Node<T>();\nhead->next = head->prev = head;\n}"
+    },
+    {
+      "id": "ch02-50-1",
+      "document_id": "ch02",
+      "page": 50,
+      "heading": "Template Class MyDList (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 50",
+      "url": "/api/slides/ch02#page=50",
+      "text": "Template Class MyDList (cont’d.)\n//Constructor with an initailizer list\nMyDList(std::initializer_list<T> init_list) {\n// Create the dummy head Node\nhead = tail = new Node<T>();\nhead->next = head->prev = head;\nfor(auto itr = init_list.begin(); itr < init_list.end();\n++itr){\nT value = *itr;\npush_back(value);\n}\n}\n//Destructor\n~MyDList() {\nwhile (head != tail) {\nNode<T>* temp = head;\nhead = head->next;\ndelete temp;\n}\ndelete head;\n}"
+    },
+    {
+      "id": "ch02-51-1",
+      "document_id": "ch02",
+      "page": 51,
+      "heading": "Template Class MyDList (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 51",
+      "url": "/api/slides/ch02#page=51",
+      "text": "Template Class MyDList (cont’d.)\n// Inner class iterator\nclass iterator {\nfriend class MyDList;\nprivate:\nNode<T>* NodePtr;\n// The constructor is private, only our friends\n// can use this constructor to create instances of iterators.\niterator(Node<T>* newPtr) : NodePtr(newPtr) {}\npublic:\niterator() : NodePtr(nullptr) {}\n// Overload for the comparison operator ==\nbool operator==(const iterator& itr) const {\nreturn NodePtr == itr.NodePtr;\n}\n// Overload for the comparison operator !=\nbool operator!=(const iterator& itr) const {\nreturn NodePtr != itr.NodePtr;\n}\n// Overload for the dereference operator *\nT& operator*() const {\nreturn NodePtr->data; //return NodePtr->next->data;\n}"
+    },
+    {
+      "id": "ch02-52-1",
+      "document_id": "ch02",
+      "page": 52,
+      "heading": "Template Class MyDList (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 52",
+      "url": "/api/slides/ch02#page=52",
+      "text": "Template Class MyDList (cont’d.)\n// Overload for the postincrement operator ++\niterator operator++(int) {\niterator temp = *this;\nNodePtr = NodePtr->next;\nreturn temp;\n}\n// Overload for the preincrement operator ++\niterator operator++() {\nNodePtr = NodePtr->next;\nreturn *this;\n}\n// Overload for the postdecrement operator --\niterator operator--(int) {\niterator temp = *this;\nNodePtr = NodePtr->prev;\nreturn temp;\n}\n// Overload for the predecrement operator --\niterator operator--() {\nNodePtr = NodePtr->prev;\nreturn *this;\n}"
+    },
+    {
+      "id": "ch02-53-1",
+      "document_id": "ch02",
+      "page": 53,
+      "heading": "Template Class MyDList (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 53",
+      "url": "/api/slides/ch02#page=53",
+      "text": "Template Class MyDList (cont’d.)\n// Overload for the + operator\niterator operator+(const int n) {\nfor(int i=0 ; i<n ; i++)\nNodePtr = NodePtr->next;\nreturn *this;\n}\niterator operator-(const int n) {\nfor (int i = 0; i < n; i++)\nNodePtr = NodePtr->prev;\nreturn *this;\n}\n}; // End of inner class iterator\niterator begin() const {\nreturn iterator(head);\n}\niterator end() const {\nreturn iterator(tail->next);\n}\nT& front() const {\nreturn head->data;\n}"
+    },
+    {
+      "id": "ch02-54-1",
+      "document_id": "ch02",
+      "page": 54,
+      "heading": "Template Class MyDList (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 54",
+      "url": "/api/slides/ch02#page=54",
+      "text": "Template Class MyDList (cont’d.)\nT& back() const {\nreturn tail->data;\n}\nbool empty() const{\nreturn (head == head->next);\n}\nint size() {\nNode <T>* ptr = head;\nint n = 0;\nwhile (ptr != tail->next) {\nn++;\nptr = ptr->next;\n}\nreturn n;\n}"
+    },
+    {
+      "id": "ch02-55-1",
+      "document_id": "ch02",
+      "page": 55,
+      "heading": "Template Class MyDList (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 55",
+      "url": "/api/slides/ch02#page=55",
+      "text": "Template Class MyDList (cont’d.)\niterator insert(iterator position, const T& value) {\nNode<T>* newNode;\nif (head->next == head){ //emmpty list\n//add before position\nnewNode = new Node<T>(value, position.NodePtr, position.NodePtr);\nposition.NodePtr->next = position.NodePtr->prev = newNode;\nhead = tail = position.NodePtr = newNode;\n}\nelse{\nnewNode = new Node<T>(value, position.NodePtr, position.NodePtr->prev);\nposition.NodePtr->prev->next = newNode;\nposition.NodePtr->prev = newNode;\nif (position.NodePtr == head)\nhead = newNode;\nelse if ( tail->next == newNode)\ntail = newNode;\n}\nreturn position;\n}"
+    },
+    {
+      "id": "ch02-56-1",
+      "document_id": "ch02",
+      "page": 56,
+      "heading": "Template Class MyDList (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 56",
+      "url": "/api/slides/ch02#page=56",
+      "text": "Template Class MyDList (cont’d.)\niterator erase(iterator position) {\nNode<T>* toDelete = position.NodePtr;\nNode<T>* nextNode = position.NodePtr->next;\nNode<T>* prevNode = position.NodePtr->prev;\nif (head == toDelete && tail==toDelete) //last node\nhead = tail = position.NodePtr = nextNode;\nelse if (head == toDelete)\nhead = position.NodePtr = nextNode;\nelse if (tail == toDelete)\ntail = position.NodePtr = prevNode;\nelse\nposition.NodePtr = prevNode;\nnextNode->prev = prevNode;\nprevNode->next = nextNode;\ndelete toDelete;\nreturn position;\n}"
+    },
+    {
+      "id": "ch02-57-1",
+      "document_id": "ch02",
+      "page": 57,
+      "heading": "Template Class MyDList (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 57",
+      "url": "/api/slides/ch02#page=57",
+      "text": "Template Class MyDList (cont’d.)\nvoid push_front(const T& value){\nNode<T>* newNode = new Node<T>(value);\nif (head == head->next) // empty list\n{\nnewNode->next = newNode->prev = head;\nhead = tail = newNode;\n}\nelse\n{\nnewNode->next = head;\nnewNode->prev = head->prev;\nhead->prev->next = newNode;\nhead->prev = newNode;\nhead = newNode;\n}\n}\nvoid pop_front(){\niterator position = begin();\nerase(position);\n}"
+    },
+    {
+      "id": "ch02-58-1",
+      "document_id": "ch02",
+      "page": 58,
+      "heading": "Template Class MyDList (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 58",
+      "url": "/api/slides/ch02#page=58",
+      "text": "Template Class MyDList (cont’d.)\nvoid push_back(const T& value){\nNode<T>* newNode = new Node<T>(value);\nif (head == head->next) // empty list\n{\nnewNode->next = newNode->prev = head;\nhead = tail = newNode;\n}\nelse\n{\nnewNode->next = tail->next;;\nnewNode->prev = tail;\ntail->next->prev = newNode;\ntail->next = newNode;\ntail = newNode;\n}\n}\nvoid pop_back(){\niterator position = end();\nerase(--position);\n}\n}; // end of MyDlink class"
+    },
+    {
+      "id": "ch02-59-1",
+      "document_id": "ch02",
+      "page": 59,
+      "heading": "main Function",
+      "title": "Chapter 2 · Linked Lists · PDF p. 59",
+      "url": "/api/slides/ch02#page=59",
+      "text": "main Function\n#include <iostream>\n#include \"MyDList.h\"\nusing namespace std;\nint main() {\n// Create a list called cars that will store strings\nMyDList<string> cars = { \"Volvo\", \"BMW\", \"Ford\", \"Mazda\" , \"Kia\" };\ncout << \"size = \" << cars.size() << endl;\n// Print list elements\nfor (auto car : cars)\ncout << car << \" \";\ncout << endl;\nMyDList <int> list = {10,20,30,40,50};\nMyDList <int>::iterator itr;\n//print the list of integers using an iterator\nfor( auto itr = list.begin(); itr != list.end(); ++itr)\ncout << *itr << \" \";\ncout << endl;"
+    },
+    {
+      "id": "ch02-60-1",
+      "document_id": "ch02",
+      "page": 60,
+      "heading": "main Function (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 60",
+      "url": "/api/slides/ch02#page=60",
+      "text": "main Function (cont’d.)\nitr = list.begin();\nitr++; // move the iterator to the 2nd position\nlist.insert(itr, 15); // insert 15 before the 2nd element\nfor (auto itr = list.begin(); itr != list.end(); ++itr)\ncout << *itr << \" \";\ncout << endl;\ncout << \"Front =\" << list.front() << endl;\ncout << \"back =\" << list.back() << endl;\ncout << \"The list in reverse order:\" << endl;\n//print the list of integers using an iterator\nauto itr2 = list.end();\nwhile (itr2 != list.begin()) {\nitr2--;\ncout << *itr2 << \" \";\n}\ncout << endl;\nitr = list.begin();\nitr = itr + 3; //move the iterator 3 positions\nlist.erase(itr); // erase the 4th element which is 30\ncout << \"The list after removing 30\" << endl;\nfor (auto itr = list.begin(); itr != list.end(); ++itr)\ncout << *itr << \" \";\ncout << endl;"
+    },
+    {
+      "id": "ch02-61-1",
+      "document_id": "ch02",
+      "page": 61,
+      "heading": "main Function (cont’d.)",
+      "title": "Chapter 2 · Linked Lists · PDF p. 61",
+      "url": "/api/slides/ch02#page=61",
+      "text": "main Function (cont’d.)\nlist.front() = 5; // access and change the front element\nlist.back() = 55;\ncout << \"Front =\" << list.front() << endl;\ncout << \"back =\" << list.back() << endl;\ncout << \"The list after changing the front and back elements: \" << endl;\nfor (auto itr = list.begin(); itr != list.end(); ++itr)\ncout << *itr << \" \";\ncout << endl;\ncout << \"Use pop_front() to Keep deleting the front element\" << endl;\nwhile (!list.empty())\n{\ncout <<\"front = \"<<list.front() << endl;\nlist.pop_front();\n}\nreturn 0;\n}"
+    }
+  ]
+}

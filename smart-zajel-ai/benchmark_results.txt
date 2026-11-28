@@ -1,0 +1,27 @@
+test_429_billing_errors_explain_the_account_limit (__main__.TutorChecks.test_429_billing_errors_explain_the_account_limit) ... ok
+test_429_quota_error_type_works_without_code (__main__.TutorChecks.test_429_quota_error_type_works_without_code) ... ok
+test_429_transient_error_preserves_retry_after (__main__.TutorChecks.test_429_transient_error_preserves_retry_after) ... ok
+test_api_errors_surface_without_slide_fallback (__main__.TutorChecks.test_api_errors_surface_without_slide_fallback) ... ok
+test_arabic_output_round_trip (__main__.TutorChecks.test_arabic_output_round_trip) ... ok
+test_connection_check_runs_generation (__main__.TutorChecks.test_connection_check_runs_generation) ... ok
+test_first_chapter_reaches_model (__main__.TutorChecks.test_first_chapter_reaches_model) ... ok
+test_follows_previous_question_and_model_answer (__main__.TutorChecks.test_follows_previous_question_and_model_answer) ... ok
+test_general_course_questions_still_generate (__main__.TutorChecks.test_general_course_questions_still_generate) ... ok
+test_homework_disclosure_persists_into_new_chat (__main__.TutorChecks.test_homework_disclosure_persists_into_new_chat) ... ok
+test_homework_hint_cap (__main__.TutorChecks.test_homework_hint_cap) ... ok
+test_homework_rejection_does_not_add_turn_or_disclosure (__main__.TutorChecks.test_homework_rejection_does_not_add_turn_or_disclosure) ... ok
+test_homework_reply_is_generated_and_reviewed (__main__.TutorChecks.test_homework_reply_is_generated_and_reviewed) ... ok
+test_instructor_demo_counts_without_api_calls (__main__.TutorChecks.test_instructor_demo_counts_without_api_calls) ... ok
+test_missing_key_blocks_chat_and_connection_check (__main__.TutorChecks.test_missing_key_blocks_chat_and_connection_check) ... ok
+test_model_writes_lecture_based_reply (__main__.TutorChecks.test_model_writes_lecture_based_reply) ... ok
+test_original_diagram_page_is_transmitted (__main__.TutorChecks.test_original_diagram_page_is_transmitted) ... ok
+test_other_student_does_not_inherit_conversation (__main__.TutorChecks.test_other_student_does_not_inherit_conversation) ... ok
+test_slides_serve_original_files (__main__.TutorChecks.test_slides_serve_original_files) ... ok
+test_timeout_and_malformed_api_response (__main__.TutorChecks.test_timeout_and_malformed_api_response) ... ok
+test_unknown_429_does_not_claim_a_temporary_limit (__main__.TutorChecks.test_unknown_429_does_not_claim_a_temporary_limit) ... ok
+test_unknown_citation_is_dropped (__main__.TutorChecks.test_unknown_citation_is_dropped) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.224s
+
+OK
